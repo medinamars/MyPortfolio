@@ -104,6 +104,38 @@ export function createProjectsSection() {
     </div>
   `;
 
+  // Lightbox: clicking a project image shows it full-size
+  const lightbox = document.createElement('div');
+  lightbox.className = 'project-lightbox';
+  lightbox.innerHTML = `
+    <button class="lightbox-close" aria-label="Close">&times;</button>
+    <img class="lightbox-img" src="" alt="" />
+    <div class="lightbox-caption"></div>
+  `;
+  document.body.appendChild(lightbox);
+
+  function openLightbox(src, title) {
+    lightbox.querySelector('.lightbox-img').src = src;
+    lightbox.querySelector('.lightbox-img').alt = title;
+    lightbox.querySelector('.lightbox-caption').textContent = title;
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+    lightbox.querySelector('.lightbox-img').removeAttribute('src');
+    document.body.style.overflow = '';
+  }
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox || e.target.classList.contains('lightbox-close')) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
+  });
+  section.querySelectorAll('.project-image img').forEach(img => {
+    img.addEventListener('click', () => openLightbox(img.src, img.alt));
+  });
+
   const style = document.createElement('style');
   style.textContent = `
     .section-title {
@@ -141,7 +173,51 @@ export function createProjectsSection() {
       width: 100%;
       height: 160px;
       object-fit: cover;
+      cursor: pointer;
+      transition: filter 0.3s;
     }
+    .project-image img:hover { filter: brightness(1.1); }
+    .project-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-overlay);
+      background: rgba(11, 13, 23, 0.92);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .project-lightbox.active { display: flex; animation: project-lb-fade 0.25s ease; }
+    .lightbox-img {
+      max-width: 90vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid var(--color-crater);
+      box-shadow: 0 0 40px rgba(226, 114, 91, 0.25);
+    }
+    .lightbox-caption {
+      margin-top: 1rem;
+      color: var(--color-star);
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      text-align: center;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      color: var(--color-star);
+      font-size: 2.5rem;
+      line-height: 1;
+      padding: 0.5rem;
+      cursor: pointer;
+    }
+    .lightbox-close:hover { color: var(--color-terracotta); }
+    @keyframes project-lb-fade { from { opacity: 0; } to { opacity: 1; } }
     .project-info { padding: 1.5rem; }
     .project-title {
       font-family: var(--font-heading);
