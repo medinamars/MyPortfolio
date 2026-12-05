@@ -13,7 +13,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        height: 100vh;
+        min-height: 100vh;
+        overflow-y: auto;
         margin: 0;
     }
     .container {
@@ -73,6 +74,24 @@
     flex-direction: row;   
     gap: 10px; 
   }
+  details.help {
+    margin-top: 12px;
+    border-top: 1px solid #334155;
+    padding-top: 8px;
+  }
+  details.help summary {
+    cursor: pointer;
+    font-size: 12px;
+    color: #94a3b8;
+    user-select: none;
+  }
+  details.help summary:hover { color: #e2e8f0; }
+  details.help p {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #94a3b8;
+    margin: 8px 0 0;
+  }
 </style>
 </head>
 <body>
@@ -87,6 +106,14 @@
     <button onclick="generatePassword(this)" title="Create a new password — keeps it on screen without copying">Generate</button>
     <button onclick="copyPassword(this)" title="Copy the generated password to your clipboard — generate one first if the box is empty">Copy</button>
   </div>
+  <details class="help">
+    <summary>How to use</summary>
+    <p>Set the password length (6&ndash;64 characters &mdash; your choice is remembered for your next visit), then click <strong>Generate &amp; Copy</strong> to create a fresh password and copy it to your clipboard in one click. You can also use <strong>Generate</strong> and <strong>Copy</strong> separately.</p>
+  </details>
+  <details class="help">
+    <summary>How it works</summary>
+    <p>Everything runs locally in your browser &mdash; no password is ever sent to a server or stored anywhere. Each password is guaranteed to include at least one lowercase letter, one uppercase letter, one number and one symbol, and the characters are shuffled afterwards. Look-alike characters (0/O, 1/l/I, 5/S, 6/b) are left out on purpose, so passwords stay easy to read and type.</p>
+  </details>
 </div>
 
 <script>
