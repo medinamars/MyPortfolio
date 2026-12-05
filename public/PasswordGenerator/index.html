@@ -92,6 +92,51 @@
     color: #94a3b8;
     margin: 8px 0 0;
   }
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: calc(100% - 20px);
+    height: 20px;
+    margin-top: 4px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  input[type="range"]:focus { outline: none; }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    background: #334155;
+    border-radius: 3px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -5px;
+    border-radius: 50%;
+    background: #3b82f6;
+    border: none;
+  }
+  input[type="range"]:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.35);
+  }
+  input[type="range"]::-moz-range-track {
+    height: 6px;
+    background: #334155;
+    border-radius: 3px;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #3b82f6;
+    border: none;
+  }
+  input[type="range"]:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.35);
+  }
 </style>
 </head>
 <body>
@@ -100,7 +145,8 @@
     <h3>Password Generator</h3>
   <input type="text" class="output" id="output" value="Click generate..." title="Looks-alike characters (0/O, 1/l/I, 5/S) are excluded, so it's easy to read and type" />
     <label>Password Length</label>
-    <input type="number" id="length" min="6" max="64" value="12" oninput="saveLength();generatePassword();" title="Between 6 and 64 characters — your last choice is remembered"/>
+    <input type="number" id="length" min="6" max="64" value="12" oninput="onLengthInput()" title="Between 6 and 64 characters — your last choice is remembered"/>
+    <input type="range" id="length-slider" min="6" max="64" step="1" value="12" oninput="onSliderInput()" title="Drag to set the password length (6–64)"/>
   <button onclick="generateAndCopyPassword(this)" title="Create a fresh password and copy it to your clipboard in one click">Generate &amp; Copy</button>
   <div class="row">
     <button onclick="generatePassword(this)" title="Create a new password — keeps it on screen without copying">Generate</button>
@@ -108,7 +154,7 @@
   </div>
   <details class="help" id="help-use" open>
     <summary>How to use</summary>
-    <p>Set the password length (6&ndash;64 characters &mdash; your choice is remembered for your next visit), then click <strong>Generate &amp; Copy</strong> to create a fresh password and copy it to your clipboard in one click. You can also use <strong>Generate</strong> and <strong>Copy</strong> separately.</p>
+    <p>Set the password length (6&ndash;64 characters &mdash; type it in the box or drag the slider; your choice is remembered for your next visit), then click <strong>Generate &amp; Copy</strong> to create a fresh password and copy it to your clipboard in one click. You can also use <strong>Generate</strong> and <strong>Copy</strong> separately.</p>
   </details>
   <details class="help" id="help-work" open>
     <summary>How it works</summary>
@@ -133,8 +179,24 @@ function loadLength() {
     const val = parseInt(match[1]);
     if (val >= 6 && val <= 64) {
       document.getElementById("length").value = val;
+      document.getElementById("length-slider").value = val;
     }
   }
+}
+
+function onLengthInput() {
+  const len = parseInt(document.getElementById("length").value, 10);
+  if (!isNaN(len)) {
+    document.getElementById("length-slider").value = Math.min(64, Math.max(6, len));
+  }
+  saveLength();
+  generatePassword();
+}
+
+function onSliderInput() {
+  document.getElementById("length").value = document.getElementById("length-slider").value;
+  saveLength();
+  generatePassword();
 }
 
 loadLength();
