@@ -139,28 +139,42 @@
   input[type="range"]:focus-visible::-moz-range-thumb {
     box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.35);
   }
+  select {
+    box-sizing: content-box;
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+  }
 </style>
 </head>
 <body>
 
 <div class="container">
-    <h3>Password Generator</h3>
-  <input type="text" class="output" id="output" value="Click generate..." title="Looks-alike characters (0/O, 1/l/I, 5/S) are excluded, so it's easy to read and type" />
-    <label>Password Length</label>
+    <h3 id="pg-title">Password Generator</h3>
+  <input type="text" class="output" id="output" placeholder="Click generate..." title="Looks-alike characters (0/O, 1/l/I, 5/S) are excluded, so it's easy to read and type" />
+    <label id="length-label" for="length">Password Length</label>
     <input type="number" id="length" min="6" max="64" value="12" oninput="onLengthInput()" title="Between 6 and 64 characters — your last choice is remembered"/>
     <input type="range" id="length-slider" min="6" max="64" step="1" value="12" oninput="onSliderInput()" title="Drag to set the password length (6–64)"/>
-  <button onclick="generateAndCopyPassword(this)" title="Create a fresh password and copy it to your clipboard in one click">Generate &amp; Copy</button>
+  <button id="btn-gen-copy" onclick="generateAndCopyPassword(this)" title="Create a fresh password and copy it to your clipboard in one click">Generate &amp; Copy</button>
   <div class="row">
-    <button onclick="generatePassword(this)" title="Create a new password — keeps it on screen without copying">Generate</button>
-    <button onclick="copyPassword(this)" title="Copy the generated password to your clipboard — generate one first if the box is empty">Copy</button>
+    <button id="btn-gen" onclick="generatePassword(this)" title="Create a new password — keeps it on screen without copying">Generate</button>
+    <button id="btn-copy" onclick="copyPassword(this)" title="Copy the generated password to your clipboard — generate one first if the box is empty">Copy</button>
   </div>
+  <select id="lang" title="Choose the language">
+    <option value="en">English</option>
+    <option value="fil">Filipino</option>
+  </select>
   <details class="help" id="help-use" open>
-    <summary>How to use</summary>
-    <p>Set the password length (6&ndash;64 characters &mdash; type it in the box or drag the slider; your choice is remembered for your next visit), then click <strong>Generate &amp; Copy</strong> to create a fresh password and copy it to your clipboard in one click. You can also use <strong>Generate</strong> and <strong>Copy</strong> separately.</p>
+    <summary id="summary-use">How to use</summary>
+    <p id="how-use-text">Set the password length (6&ndash;64 characters &mdash; type it in the box or drag the slider; your choice is remembered for your next visit), then click <strong>Generate &amp; Copy</strong> to create a fresh password and copy it to your clipboard in one click. You can also use <strong>Generate</strong> and <strong>Copy</strong> separately. Switch languages anytime with the selector below the buttons &mdash; your choice is remembered.</p>
   </details>
   <details class="help" id="help-work" open>
-    <summary>How it works</summary>
-    <p>Everything runs locally in your browser &mdash; no password is ever sent to a server or stored anywhere. Each password is guaranteed to include at least one lowercase letter, one uppercase letter, one number and one symbol, and the characters are shuffled afterwards. Look-alike characters (0/O, 1/l/I, 5/S, 6/b) are left out on purpose, so passwords stay easy to read and type.</p>
+    <summary id="summary-work">How it works</summary>
+    <p id="how-work-text">Everything runs locally in your browser &mdash; no password is ever sent to a server or stored anywhere. Each password is guaranteed to include at least one lowercase letter, one uppercase letter, one number and one symbol, and the characters are shuffled afterwards. Look-alike characters (0/O, 1/l/I, 5/S, 6/b) are left out on purpose, so passwords stay easy to read and type.</p>
   </details>
 </div>
 
@@ -169,6 +183,92 @@ const LOWER = "acdefghijkmnopqrstuwxyz";
 const UPPER = "ACDEFHJKLMNPQRTUWXYZ"; 
 const NUMBERS = "234789"; 
 const SYMBOLS = "!@#$%*-_+[];:,.";
+
+
+// ---- Language support (EN default, FIL) ----
+const LANGS = {
+  en: {
+    strings: {
+      title: "Password Generator",
+      outputPlaceholder: "Click generate...",
+      lengthLabel: "Password Length",
+      generateCopy: "Generate &amp; Copy",
+      generate: "Generate",
+      copy: "Copy",
+      howToUse: "How to use",
+      howItWorks: "How it works",
+      howToUseText: "Set the password length (6&ndash;64 characters &mdash; type it in the box or drag the slider; your choice is remembered for your next visit), then click <strong>Generate &amp; Copy</strong> to create a fresh password and copy it to your clipboard in one click. You can also use <strong>Generate</strong> and <strong>Copy</strong> separately. Switch languages anytime with the selector below the buttons &mdash; your choice is remembered.",
+      howItWorksText: "Everything runs locally in your browser &mdash; no password is ever sent to a server or stored anywhere. Each password is guaranteed to include at least one lowercase letter, one uppercase letter, one number and one symbol, and the characters are shuffled afterwards. Look-alike characters (0/O, 1/l/I, 5/S, 6/b) are left out on purpose, so passwords stay easy to read and type.",
+      tooltips: {
+        output: "Looks-alike characters (0/O, 1/l/I, 5/S) are excluded, so it's easy to read and type",
+        length: "Between 6 and 64 characters — your last choice is remembered",
+        slider: "Drag to set the password length (6–64)",
+        generateCopy: "Create a fresh password and copy it to your clipboard in one click",
+        generate: "Create a new password — keeps it on screen without copying",
+        copy: "Copy the generated password to your clipboard — generate one first if the box is empty",
+        lang: "Choose the language"
+      }
+    }
+  },
+  fil: {
+    strings: {
+      title: "Generator ng Password",
+      outputPlaceholder: "Pindutin ang Gumawa...",
+      lengthLabel: "Ihaba ng Password",
+      generateCopy: "Gumawa at Kopyahin",
+      generate: "Gumawa",
+      copy: "Kopyahin",
+      howToUse: "Paano Gamitin",
+      howItWorks: "Paano Ito Gumagana",
+      howToUseText: "Piliin ang haba ng password (6&ndash;64 na karakter &mdash; i-type sa kahon o i-drag ang slider; ang huling pinili mo ay aalalain ng page para sa susunod mong bisita), tapos pindutin ang <strong>Gumawa at Kopyahin</strong> upang gumawa ng bagong password at kopyahin ito sa iyong clipboard sa iisang pindot. Maaari ring hiwalay-hiwalay gamitin ang <strong>Gumawa</strong> at <strong>Kopyahin</strong>. Maaari kang palitan ang wika kahit kailan gamit ang selector sa ilalim ng mga button &mdash; ang huling pinili mo ay aalalain.",
+      howItWorksText: "Lahat ay nangyayari sa loob ng iyong browser &mdash; walang password na ipinapadala sa server o itinatago kahit saan. Bawat password ay garantiyang may hindi bababa sa isang maliit na letra (lowercase), isang malaking letra (uppercase), isang numero, at isang simbolo, at pinag-shuffle ang mga karakter pagkatapos. Ang mga magkalabang karakter (0/O, 1/l/I, 5/S, 6/b) ay tinanggal upang manatiling madaling basahin at i-type ang mga password.",
+      tooltips: {
+        output: "Ang mga magkalabang karakter (0/O, 1/l/I, 5/S) ay tinanggal, kaya madaling basahin at i-type",
+        length: "6 hanggang 64 na karakter — ang huling pinili mo ay aalalain ng page",
+        slider: "I-drag upang i-set ang haba ng password (6–64)",
+        generateCopy: "Gumawa ng bagong password at kopyahin ito sa clipboard sa iisang pindot",
+        generate: "Gumawa ng bagong password — mananatili ito sa screen nang hindi kinakopya",
+        copy: "Kopyahin ang generated na password sa clipboard — gumawa muna kung walang nasa kahon",
+        lang: "Pumili ng wika"
+      }
+    }
+  }
+};
+
+function applyLang(code) {
+  if (!LANGS[code]) code = "en";
+  const s = LANGS[code].strings;
+  document.documentElement.lang = code;
+  document.title = s.title;
+  document.getElementById("pg-title").textContent = s.title;
+  document.getElementById("output").placeholder = s.outputPlaceholder;
+  document.getElementById("output").title = s.tooltips.output;
+  document.getElementById("length-label").textContent = s.lengthLabel;
+  document.getElementById("length").title = s.tooltips.length;
+  document.getElementById("length-slider").title = s.tooltips.slider;
+  document.getElementById("btn-gen-copy").innerHTML = s.generateCopy;
+  document.getElementById("btn-gen-copy").title = s.tooltips.generateCopy;
+  document.getElementById("btn-gen").textContent = s.generate;
+  document.getElementById("btn-gen").title = s.tooltips.generate;
+  document.getElementById("btn-copy").textContent = s.copy;
+  document.getElementById("btn-copy").title = s.tooltips.copy;
+  document.getElementById("summary-use").textContent = s.howToUse;
+  document.getElementById("how-use-text").innerHTML = s.howToUseText;
+  document.getElementById("summary-work").textContent = s.howItWorks;
+  document.getElementById("how-work-text").innerHTML = s.howItWorksText;
+  document.getElementById("lang").title = s.tooltips.lang;
+}
+
+(function initLang() {
+  const sel = document.getElementById("lang");
+  const match = document.cookie.match(/pgLang=(en|fil)/);
+  sel.value = match ? match[1] : "en";
+  applyLang(sel.value);
+  sel.addEventListener("change", () => {
+    document.cookie = "pgLang=" + sel.value + ";max-age=31536000;path=/MyPortfolio/PasswordGenerator/";
+    applyLang(sel.value);
+  });
+})();
 
 function saveLength() {
   const val = parseInt(document.getElementById("length").value, 10);
