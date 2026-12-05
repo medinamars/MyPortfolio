@@ -139,11 +139,25 @@
   input[type="range"]:focus-visible::-moz-range-thumb {
     box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.35);
   }
-  select {
-    box-sizing: content-box;
-    width: calc(100% - 20px);
-    padding: 10px;
+  .lang-wrap {
+    position: relative;
     margin-top: 10px;
+  }
+  .lang-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    color: #475569;
+    pointer-events: none;
+  }
+  select {
+    display: block;
+    box-sizing: content-box;
+    width: calc(100% - 42px);
+    padding: 10px 10px 10px 32px;
     border-radius: 8px;
     border: none;
     font-size: 14px;
@@ -164,13 +178,18 @@
     <button id="btn-gen" onclick="generatePassword(this)" title="Create a new password — keeps it on screen without copying">Generate</button>
     <button id="btn-copy" onclick="copyPassword(this)" title="Copy the generated password to your clipboard — generate one first if the box is empty">Copy</button>
   </div>
-  <select id="lang" title="Choose the language">
-    <option value="en">English</option>
-    <option value="fil">Filipino</option>
-  </select>
+  <div class="lang-wrap">
+    <span class="lang-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+    </span>
+    <select id="lang" title="Choose the language">
+      <option value="en">English</option>
+      <option value="fil">Filipino</option>
+    </select>
+  </div>
   <details class="help" id="help-use" open>
     <summary id="summary-use">How to use</summary>
-    <p id="how-use-text">Set the password length (6&ndash;64 characters &mdash; type it in the box or drag the slider; your choice is remembered for your next visit), then click <strong>Generate &amp; Copy</strong> to create a fresh password and copy it to your clipboard in one click. You can also use <strong>Generate</strong> and <strong>Copy</strong> separately. Switch languages anytime with the selector below the buttons &mdash; your choice is remembered.</p>
+    <p id="how-use-text">Set the password length (6&ndash;64 characters &mdash; type it in the box or drag the slider; your choice is remembered for your next visit), then click <strong>Generate &amp; Copy</strong> to create a fresh password and copy it to your clipboard in one click. You can also use <strong>Generate</strong> and <strong>Copy</strong> separately. Switch languages anytime with the selector below the buttons &mdash; your choice is remembered. When the page loads, the generated password is already focused and highlighted &mdash; just press <strong>Ctrl+C</strong> to copy it.</p>
   </details>
   <details class="help" id="help-work" open>
     <summary id="summary-work">How it works</summary>
@@ -197,7 +216,7 @@ const LANGS = {
       copy: "Copy",
       howToUse: "How to use",
       howItWorks: "How it works",
-      howToUseText: "Set the password length (6&ndash;64 characters &mdash; type it in the box or drag the slider; your choice is remembered for your next visit), then click <strong>Generate &amp; Copy</strong> to create a fresh password and copy it to your clipboard in one click. You can also use <strong>Generate</strong> and <strong>Copy</strong> separately. Switch languages anytime with the selector below the buttons &mdash; your choice is remembered.",
+      howToUseText: "Set the password length (6&ndash;64 characters &mdash; type it in the box or drag the slider; your choice is remembered for your next visit), then click <strong>Generate &amp; Copy</strong> to create a fresh password and copy it to your clipboard in one click. You can also use <strong>Generate</strong> and <strong>Copy</strong> separately. Switch languages anytime with the selector below the buttons &mdash; your choice is remembered. When the page loads, the generated password is already focused and highlighted &mdash; just press <strong>Ctrl+C</strong> to copy it.",
       howItWorksText: "Everything runs locally in your browser &mdash; no password is ever sent to a server or stored anywhere. Each password is guaranteed to include at least one lowercase letter, one uppercase letter, one number and one symbol, and the characters are shuffled afterwards. Look-alike characters (0/O, 1/l/I, 5/S, 6/b) are left out on purpose, so passwords stay easy to read and type.",
       tooltips: {
         output: "Looks-alike characters (0/O, 1/l/I, 5/S) are excluded, so it's easy to read and type",
@@ -220,7 +239,7 @@ const LANGS = {
       copy: "Kopyahin",
       howToUse: "Paano Gamitin",
       howItWorks: "Paano Ito Gumagana",
-      howToUseText: "Piliin ang haba ng password (6&ndash;64 na karakter &mdash; i-type sa kahon o i-drag ang slider; ang huling pinili mo ay aalalain ng page para sa susunod mong bisita), tapos pindutin ang <strong>Gumawa at Kopyahin</strong> upang gumawa ng bagong password at kopyahin ito sa iyong clipboard sa iisang pindot. Maaari ring hiwalay-hiwalay gamitin ang <strong>Gumawa</strong> at <strong>Kopyahin</strong>. Maaari kang palitan ang wika kahit kailan gamit ang selector sa ilalim ng mga button &mdash; ang huling pinili mo ay aalalain.",
+      howToUseText: "Piliin ang haba ng password (6&ndash;64 na karakter &mdash; i-type sa kahon o i-drag ang slider; ang huling pinili mo ay aalalain ng page para sa susunod mong bisita), tapos pindutin ang <strong>Gumawa at Kopyahin</strong> upang gumawa ng bagong password at kopyahin ito sa iyong clipboard sa iisang pindot. Maaari ring hiwalay-hiwalay gamitin ang <strong>Gumawa</strong> at <strong>Kopyahin</strong>. Maaari kang palitan ang wika kahit kailan gamit ang selector sa ilalim ng mga button &mdash; ang huling pinili mo ay aalalain. Kapag nabuksan ang page, ang generated na password ay naka-highlight na sa kahon &mdash; pindutin lang ang <strong>Ctrl+C</strong> para kopyahin ito.",
       howItWorksText: "Lahat ay nangyayari sa loob ng iyong browser &mdash; walang password na ipinapadala sa server o itinatago kahit saan. Bawat password ay garantiyang may hindi bababa sa isang maliit na letra (lowercase), isang malaking letra (uppercase), isang numero, at isang simbolo, at pinag-shuffle ang mga karakter pagkatapos. Ang mga magkalabang karakter (0/O, 1/l/I, 5/S, 6/b) ay tinanggal upang manatiling madaling basahin at i-type ang mga password.",
       tooltips: {
         output: "Ang mga magkalabang karakter (0/O, 1/l/I, 5/S) ay tinanggal, kaya madaling basahin at i-type",
@@ -384,6 +403,9 @@ function shuffle(str) {
 
 setTimeout(() => {
   generatePassword();
+  const output = document.getElementById("output");
+  output.focus();
+  output.select();
 }, 100);
 
 </script>
