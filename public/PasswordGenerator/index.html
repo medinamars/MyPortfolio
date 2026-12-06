@@ -195,7 +195,6 @@
       <option value="de">Deutsch</option>
       <option value="ja">日本語</option>
       <option value="ko">한국어</option>
-      <option value="fil">Filipino</option>
     </select>
   </div>
   <details class="help" id="help-use" open>
@@ -215,7 +214,7 @@ const NUMBERS = "234789";
 const SYMBOLS = "!@#$%*-_+[];:,.";
 
 
-// ---- Language support (EN default, FIL) ----
+// ---- Language support (EN default) ----
 const LANGS = {
   en: {
     strings: {
@@ -240,30 +239,6 @@ const LANGS = {
       }
     }
   },
-  fil: {
-    strings: {
-      title: "Generator ng Password",
-      outputPlaceholder: "Pindutin ang Gumawa...",
-      lengthLabel: "Ihaba ng Password",
-      generateCopy: "Gumawa at Kopyahin",
-      generate: "Gumawa",
-      copy: "Kopyahin",
-      howToUse: "Paano Gamitin",
-      howItWorks: "Paano Ito Gumagana",
-      howToUseText: "Piliin ang haba ng password (6&ndash;64 na karakter &mdash; i-type sa kahon o i-drag ang slider; ang huling pinili mo ay aalalain ng page para sa susunod mong bisita), tapos pindutin ang <strong>Gumawa at Kopyahin</strong> upang gumawa ng bagong password at kopyahin ito sa iyong clipboard sa iisang pindot. Maaari ring hiwalay-hiwalay gamitin ang <strong>Gumawa</strong> at <strong>Kopyahin</strong>. Maaari kang palitan ang wika kahit kailan gamit ang selector sa ilalim ng mga button &mdash; ang huling pinili mo ay aalalain. Kapag nabuksan ang page, ang generated na password ay naka-highlight na sa kahon &mdash; pindutin lang ang <strong>Ctrl+C</strong> para kopyahin ito.",
-      howItWorksText: "Lahat ay nangyayari sa loob ng iyong browser &mdash; walang password na ipinapadala sa server o itinatago kahit saan. Bawat password ay garantiyang may hindi bababa sa isang maliit na letra (lowercase), isang malaking letra (uppercase), isang numero, at isang simbolo, at pinag-shuffle ang mga karakter pagkatapos. Ang mga magkalabang karakter (0/O, 1/l/I, 5/S, 6/b) ay tinanggal upang manatiling madaling basahin at i-type ang mga password.",
-      tooltips: {
-        output: "Ang mga magkalabang karakter (0/O, 1/l/I, 5/S) ay tinanggal, kaya madaling basahin at i-type",
-        length: "6 hanggang 64 na karakter — ang huling pinili mo ay aalalain ng page",
-        slider: "I-drag upang i-set ang haba ng password (6–64)",
-        generateCopy: "Gumawa ng bagong password at kopyahin ito sa clipboard sa iisang pindot",
-        generate: "Gumawa ng bagong password — mananatili ito sa screen nang hindi kinakopya",
-        copy: "Kopyahin ang generated na password sa clipboard — gumawa muna kung walang nasa kahon",
-        lang: "Pumili ng wika"
-      }
-    }
-  }
-,
   es: {
     strings: {
       title: "Generador de contraseñas",
@@ -523,7 +498,7 @@ function applyLang(code) {
 
 (function initLang() {
   const sel = document.getElementById("lang");
-  const match = document.cookie.match(/pgLang=(en|fil|es|zh|hi|ar|pt|ru|ja|ko|fr|de)/);
+  const match = document.cookie.match(/pgLang=(en|es|zh|hi|ar|pt|ru|ja|ko|fr|de)/);
   sel.value = match ? match[1] : "en";
   applyLang(sel.value);
   sel.addEventListener("change", () => {
