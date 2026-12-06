@@ -199,7 +199,7 @@
   </div>
   <details class="help" id="help-use" open>
     <summary id="summary-use">How to use</summary>
-    <p id="how-use-text">Set the password length (6&ndash;64 characters &mdash; type it in the box or drag the slider; your choice is remembered for your next visit), then click <strong>Generate &amp; Copy</strong> to create a fresh password and copy it to your clipboard in one click. You can also use <strong>Generate</strong> and <strong>Copy</strong> separately. Switch languages anytime with the selector below the buttons &mdash; your choice is remembered. When the page loads, the generated password is already focused and highlighted &mdash; just press <strong>Ctrl+C</strong> to copy it.</p>
+    <p id="how-use-text">Set the password length (6&ndash;64 characters &mdash; type it in the box or drag the slider; your choice is remembered for your next visit), then click <strong>Generate &amp; Copy</strong> to create a fresh password and copy it to your clipboard in one click. You can also use <strong>Generate</strong> and <strong>Copy</strong> separately. Switch languages anytime with the selector below the buttons &mdash; your choice is remembered. When the page loads, the generated password is already focused and highlighted &mdash; just press <strong>Ctrl+C</strong> to copy it. If no language is saved yet, the page opens in your browser's language when it's available.</p>
   </details>
   <details class="help" id="help-work" open>
     <summary id="summary-work">How it works</summary>
@@ -226,7 +226,7 @@ const LANGS = {
       copy: "Copy",
       howToUse: "How to use",
       howItWorks: "How it works",
-      howToUseText: "Set the password length (6&ndash;64 characters &mdash; type it in the box or drag the slider; your choice is remembered for your next visit), then click <strong>Generate &amp; Copy</strong> to create a fresh password and copy it to your clipboard in one click. You can also use <strong>Generate</strong> and <strong>Copy</strong> separately. Switch languages anytime with the selector below the buttons &mdash; your choice is remembered. When the page loads, the generated password is already focused and highlighted &mdash; just press <strong>Ctrl+C</strong> to copy it.",
+      howToUseText: "Set the password length (6&ndash;64 characters &mdash; type it in the box or drag the slider; your choice is remembered for your next visit), then click <strong>Generate &amp; Copy</strong> to create a fresh password and copy it to your clipboard in one click. You can also use <strong>Generate</strong> and <strong>Copy</strong> separately. Switch languages anytime with the selector below the buttons &mdash; your choice is remembered. When the page loads, the generated password is already focused and highlighted &mdash; just press <strong>Ctrl+C</strong> to copy it. If no language is saved yet, the page opens in your browser's language when it's available.",
       howItWorksText: "Everything runs locally in your browser &mdash; no password is ever sent to a server or stored anywhere. Each password is guaranteed to include at least one lowercase letter, one uppercase letter, one number and one symbol, and the characters are shuffled afterwards. Look-alike characters (0/O, 1/l/I, 5/S, 6/b) are left out on purpose, so passwords stay easy to read and type.",
       tooltips: {
         output: "Looks-alike characters (0/O, 1/l/I, 5/S) are excluded, so it's easy to read and type",
@@ -249,7 +249,7 @@ const LANGS = {
       copy: "Copiar",
       howToUse: "Cómo usar",
       howItWorks: "Cómo funciona",
-      howToUseText: "Establece la longitud de la contraseña (de 6 a 64 caracteres &mdash; escríbela en el cuadro o arrastra el deslizador; tu elección se recuerda para tu próxima visita) y luego haz clic en <strong>Generar y copiar</strong> para crear una contraseña nueva y copiarla al portapapeles con un solo clic. También puedes usar <strong>Generar</strong> y <strong>Copiar</strong> por separado. Cambia el idioma cuando quieras con el selector debajo de los botones &mdash; tu elección se recuerda. Al cargar la página, la contraseña generada ya está enfocada y resaltada &mdash; solo presiona <strong>Ctrl+C</strong> para copiarla.",
+      howToUseText: "Establece la longitud de la contraseña (de 6 a 64 caracteres &mdash; escríbela en el cuadro o arrastra el deslizador; tu elección se recuerda para tu próxima visita) y luego haz clic en <strong>Generar y copiar</strong> para crear una contraseña nueva y copiarla al portapapeles con un solo clic. También puedes usar <strong>Generar</strong> y <strong>Copiar</strong> por separado. Cambia el idioma cuando quieras con el selector debajo de los botones &mdash; tu elección se recuerda. Al cargar la página, la contraseña generada ya está enfocada y resaltada &mdash; solo presiona <strong>Ctrl+C</strong> para copiarla. Si aún no hay un idioma guardado, la página se abre en el idioma de tu navegador cuando está disponible.",
       howItWorksText: "Todo se ejecuta localmente en tu navegador &mdash; ninguna contraseña se envía a un servidor ni se guarda en ningún lugar. Cada contraseña incluye al menos una minúscula, una mayúscula, un número y un símbolo, y los caracteres se barajan después. Se excluyen a propósito los caracteres que se parecen entre sí (0/O, 1/l/I, 5/S, 6/b) para que las contraseñas sean fáciles de leer y escribir.",
       tooltips: {
         output: "Los caracteres que se parecen (0/O, 1/l/I, 5/S) están excluidos, así es fácil de leer y escribir",
@@ -272,7 +272,7 @@ const LANGS = {
       copy: "复制",
       howToUse: "使用方法",
       howItWorks: "工作原理",
-      howToUseText: "设置密码长度（6&ndash;64 个字符 &mdash; 在输入框中输入，或拖动滑块；你的选择会被记住，下次访问时依然保留），然后点击 <strong>生成并复制</strong>，即可一键创建新密码并复制到剪贴板。也可以将 <strong>生成</strong> 和 <strong>复制</strong> 分开使用。随时可以用按钮下方的选择器切换语言 &mdash; 你的选择会被记住。页面加载后，生成的密码已自动聚焦并高亮 &mdash; 只需按 <strong>Ctrl+C</strong> 即可复制。",
+      howToUseText: "设置密码长度（6&ndash;64 个字符 &mdash; 在输入框中输入，或拖动滑块；你的选择会被记住，下次访问时依然保留），然后点击 <strong>生成并复制</strong>，即可一键创建新密码并复制到剪贴板。也可以将 <strong>生成</strong> 和 <strong>复制</strong> 分开使用。随时可以用按钮下方的选择器切换语言 &mdash; 你的选择会被记住。页面加载后，生成的密码已自动聚焦并高亮 &mdash; 只需按 <strong>Ctrl+C</strong> 即可复制。 如果还没有保存语言选择，页面会在可用时以浏览器的语言打开。",
       howItWorksText: "所有操作都在你的浏览器本地运行 &mdash; 密码绝不会发送到服务器，也不会存储在任何地方。每个密码保证至少包含一个小写字母、一个大写字母、一个数字和一个符号，生成后字符会被随机打乱。为避免混淆，特意排除了外观相似的字符（0/O、1/l/I、5/S、6/b），让密码易于阅读和输入。",
       tooltips: {
         output: "已排除外观相似的字符（0/O、1/l/I、5/S），易于阅读和输入",
@@ -295,7 +295,7 @@ const LANGS = {
       copy: "कॉपी करें",
       howToUse: "कैसे इस्तेमाल करें",
       howItWorks: "यह कैसे काम करता है",
-      howToUseText: "पासवर्ड की लंबाई सेट करें (6&ndash;64 अक्षर &mdash; बॉक्स में टाइप करें या स्लाइडर खींचें; आपका चयन अगली बार भी याद रखा जाता है), फिर <strong>जनरेट करें और कॉपी करें</strong> पर क्लिक करके नया पासवर्ड बनाएं और एक ही क्लिक में उसे क्लिपबोर्ड पर कॉपी करें। आप <strong>जनरेट करें</strong> और <strong>कॉपी करें</strong> को अलग-अलग भी इस्तेमाल कर सकते हैं। बटनों के नीचे दिए सेलेक्टर से कभी भी भाषा बदलें &mdash; आपका चयन याद रखा जाता है। पेज लोड होते ही बनाया गया पासवर्ड पहले से फोकस और हाइलाइट हो जाता है &mdash; बस <strong>Ctrl+C</strong> दबाकर उसे कॉपी करें।",
+      howToUseText: "पासवर्ड की लंबाई सेट करें (6&ndash;64 अक्षर &mdash; बॉक्स में टाइप करें या स्लाइडर खींचें; आपका चयन अगली बार भी याद रखा जाता है), फिर <strong>जनरेट करें और कॉपी करें</strong> पर क्लिक करके नया पासवर्ड बनाएं और एक ही क्लिक में उसे क्लिपबोर्ड पर कॉपी करें। आप <strong>जनरेट करें</strong> और <strong>कॉपी करें</strong> को अलग-अलग भी इस्तेमाल कर सकते हैं। बटनों के नीचे दिए सेलेक्टर से कभी भी भाषा बदलें &mdash; आपका चयन याद रखा जाता है। पेज लोड होते ही बनाया गया पासवर्ड पहले से फोकस और हाइलाइट हो जाता है &mdash; बस <strong>Ctrl+C</strong> दबाकर उसे कॉपी करें। अगर अभी तक कोई भाषा सेव नहीं है, तब पेज आपक ब्राउज़र क भाषा म खुलता है (जब उपलब्ध हो)।",
       howItWorksText: "सब कुछ आपके ब्राउज़र में लोकल चलता है &mdash; कोई भी पासवर्ड किसी सर्वर पर भेजा नहीं जाता और कहीं भी स्टोर नहीं होता। हर पासवर्ड में कम से कम एक लोअरकेस अक्षर, एक अपरकेस अक्षर, एक नंबर और एक सिंबल ज़रूर होता है, और इसके बाद अक्षरों को शफल किया जाता है। एक जैसे दिखने वाले अक्षर (0/O, 1/l/I, 5/S, 6/b) जानबूझकर छोड़ दिए गए हैं, ताकि पासवर्ड आसानी से पढ़े और टाइप हों।",
       tooltips: {
         output: "एक जैसे दिखने वाले अक्षर (0/O, 1/l/I, 5/S) छोड़ दिए गए हैं, ताकि यह आसानी से पढ़ा और टाइप हो",
@@ -318,7 +318,7 @@ const LANGS = {
       copy: "نسخ",
       howToUse: "طريقة الاستخدام",
       howItWorks: "كيف يعمل",
-      howToUseText: "حدد طول كلمة المرور (من 6 إلى 64 حرفًا &mdash; اكتبه في الصندوق أو اسحب شريط التمرير؛ يتم تذكر اختيارك لزيارتك القادمة)، ثم انقر على <strong>توليد ونسخ</strong> لإنشاء كلمة مرور جديدة ونسخها إلى الحافظة بنقرة واحدة. يمكنك أيضًا استخدام <strong>توليد</strong> و<strong>نسخ</strong> بشكل منفصل. يمكنك تغيير اللغة في أي وقت عبر المُحدِّد أسفل الأزرار &mdash; يتم تذكر اختيارك. عند تحميل الصفحة تكون كلمة المرور المولَّدة مركَّزة ومظلَّلة مسبقًا &mdash; ما عليك سوى الضغط على <strong>Ctrl+C</strong> لنسخها.",
+      howToUseText: "حدد طول كلمة المرور (من 6 إلى 64 حرفًا &mdash; اكتبه في الصندوق أو اسحب شريط التمرير؛ يتم تذكر اختيارك لزيارتك القادمة)، ثم انقر على <strong>توليد ونسخ</strong> لإنشاء كلمة مرور جديدة ونسخها إلى الحافظة بنقرة واحدة. يمكنك أيضًا استخدام <strong>توليد</strong> و<strong>نسخ</strong> بشكل منفصل. يمكنك تغيير اللغة في أي وقت عبر المُحدِّد أسفل الأزرار &mdash; يتم تذكر اختيارك. عند تحميل الصفحة تكون كلمة المرور المولَّدة مركَّزة ومظلَّلة مسبقًا &mdash; ما عليك سوى الضغط على <strong>Ctrl+C</strong> لنسخها. إذا لم يتم حفظ لغة بعد، تفتح الصفحة بلغة متصفحك عندما تكون متاحة.",
       howItWorksText: "يتم تنفيذ كل شيء محليًا في متصفحك &mdash; لا تُرسَل أي كلمة مرور إلى خادم أو تُحفَظ في أي مكان. تحتوي كل كلمة مرور على الأقل على حرف صغير واحد وحرف كبير واحد ورقم واحد ورمز واحد، وتُخلَط الحروف بعد ذلك. تم استبعاد الحروف المتشابهة (0/O، 1/l/I، 5/S، 6/b) عمدًا حتى تبقى كلمات المرور سهلة القراءة والكتابة.",
       tooltips: {
         output: "تم استبعاد الحروف المتشابهة (0/O، 1/l/I، 5/S) حتى تبقى سهلة القراءة والكتابة",
@@ -341,7 +341,7 @@ const LANGS = {
       copy: "Copiar",
       howToUse: "Como usar",
       howItWorks: "Como funciona",
-      howToUseText: "Defina o comprimento da senha (de 6 a 64 caracteres &mdash; digite no campo ou arraste o controle deslizante; sua escolha é lembrada para a próxima visita) e depois clique em <strong>Gerar e Copiar</strong> para criar uma nova senha e copiá-la para a área de transferência com um clique. Você também pode usar <strong>Gerar</strong> e <strong>Copiar</strong> separadamente. Troque o idioma a qualquer momento no seletor abaixo dos botões &mdash; sua escolha é lembrada. Quando a página carrega, a senha gerada já está focada e destacada &mdash; basta pressionar <strong>Ctrl+C</strong> para copiá-la.",
+      howToUseText: "Defina o comprimento da senha (de 6 a 64 caracteres &mdash; digite no campo ou arraste o controle deslizante; sua escolha é lembrada para a próxima visita) e depois clique em <strong>Gerar e Copiar</strong> para criar uma nova senha e copiá-la para a área de transferência com um clique. Você também pode usar <strong>Gerar</strong> e <strong>Copiar</strong> separadamente. Troque o idioma a qualquer momento no seletor abaixo dos botões &mdash; sua escolha é lembrada. Quando a página carrega, a senha gerada já está focada e destacada &mdash; basta pressionar <strong>Ctrl+C</strong> para copiá-la. Se ainda não houver um idioma salvo, a página abre no idioma do seu navegador quando ele está disponível.",
       howItWorksText: "Tudo funciona localmente no seu navegador &mdash; nenhuma senha é enviada a um servidor ou armazenada em qualquer lugar. Cada senha é garantida de conter pelo menos uma letra minúscula, uma letra maiúscula, um número e um símbolo, e os caracteres são embaralhados em seguida. Caracteres semelhantes (0/O, 1/l/I, 5/S, 6/b) são excluídos de propósito, para que as senhas continuem fáceis de ler e digitar.",
       tooltips: {
         output: "Caracteres semelhantes (0/O, 1/l/I, 5/S) são excluídos, para ficar fácil de ler e digitar",
@@ -364,7 +364,7 @@ const LANGS = {
       copy: "Скопировать",
       howToUse: "Как пользоваться",
       howItWorks: "Как это работает",
-      howToUseText: "Задайте длину пароля (от 6 до 64 символов &mdash; введите её в поле или передвиньте ползунок; ваш выбор запоминается для следующего визита), затем нажмите <strong>Сгенерировать и скопировать</strong>, чтобы создать новый пароль и скопировать его в буфер обмена одним нажатием. Можно использовать <strong>Сгенерировать</strong> и <strong>Скопировать</strong> по отдельности. Язык можно сменить в любой момент с помощью селектора под кнопками &mdash; ваш выбор запоминается. При загрузке страницы сгенерированный пароль уже выделен и готов к копированию &mdash; просто нажмите <strong>Ctrl+C</strong>.",
+      howToUseText: "Задайте длину пароля (от 6 до 64 символов &mdash; введите её в поле или передвиньте ползунок; ваш выбор запоминается для следующего визита), затем нажмите <strong>Сгенерировать и скопировать</strong>, чтобы создать новый пароль и скопировать его в буфер обмена одним нажатием. Можно использовать <strong>Сгенерировать</strong> и <strong>Скопировать</strong> по отдельности. Язык можно сменить в любой момент с помощью селектора под кнопками &mdash; ваш выбор запоминается. При загрузке страницы сгенерированный пароль уже выделен и готов к копированию &mdash; просто нажмите <strong>Ctrl+C</strong>. Если язык ещё не сохранён, страница откроется на языке вашего браузера, если он доступен.",
       howItWorksText: "Всё выполняется локально в вашем браузере &mdash; пароли никогда не отправляются на сервер и нигде не хранятся. Каждый пароль гарантированно содержит хотя бы одну строчную букву, одну заглавную букву, одну цифру и один символ, после чего символы перемешиваются. Похожие по написанию символы (0/O, 1/l/I, 5/S, 6/b) намеренно исключены, чтобы пароли оставались удобными для чтения и ввода.",
       tooltips: {
         output: "Похожие символы (0/O, 1/l/I, 5/S) исключены, поэтому пароль легко читать и вводить",
@@ -387,7 +387,7 @@ const LANGS = {
       copy: "コピー",
       howToUse: "使い方",
       howItWorks: "仕組み",
-      howToUseText: "パスワードの長さを設定してください（6&ndash;64文字 &mdash; ボックスに入力するか、スライダーをドラッグ；あなたの選択は次回訪問時も記憶されます）。次に「<strong>生成してコピー</strong>」をクリックすると、新しいパスワードを作成してワンクリックでクリップボードにコピーできます。<strong>生成</strong> と <strong>コピー</strong> は別々に使うこともできます。ボタンの下のセレクターでいつでも言語を切り替えられます &mdash; 選択は記憶されます。ページを読み込むと、生成されたパスワードはすでにフォーカスとハイライトが済んでおり &mdash; <strong>Ctrl+C</strong> を押すだけでコピーできます。",
+      howToUseText: "パスワードの長さを設定してください（6&ndash;64文字 &mdash; ボックスに入力するか、スライダーをドラッグ；あなたの選択は次回訪問時も記憶されます）。次に「<strong>生成してコピー</strong>」をクリックすると、新しいパスワードを作成してワンクリックでクリップボードにコピーできます。<strong>生成</strong> と <strong>コピー</strong> は別々に使うこともできます。ボタンの下のセレクターでいつでも言語を切り替えられます &mdash; 選択は記憶されます。ページを読み込むと、生成されたパスワードはすでにフォーカスとハイライトが済んでおり &mdash; <strong>Ctrl+C</strong> を押すだけでコピーできます。 まだ言語が保存されていない場合、利用可能であればブラウザの言語で開かれます。",
       howItWorksText: "すべてはブラウザ内でローカルに動作します &mdash; パスワードはサーバーに送信されず、どこにも保存されません。各パスワードは小文字・大文字・数字・記号をそれぞれ1文字以上必ず含むよう保証されており、その後に文字列がシャッフルされます。紛らわしい文字（0/O、1/l/I、5/S、6/b）は意図的に除外しているため、パスワードは読みやすく入力しやすいままです。",
       tooltips: {
         output: "紛らわしい文字（0/O、1/l/I、5/S）は除外されており、読みやすく入力しやすいです",
@@ -410,7 +410,7 @@ const LANGS = {
       copy: "복사",
       howToUse: "사용 방법",
       howItWorks: "동작 방식",
-      howToUseText: "비밀번호 길이를 설정하세요(6&ndash;64자 &mdash; 상자에 입력하거나 슬라이더를 드래그; 선택은 다음 방문 시에도 기억됩니다). 그런 다음 <strong>생성 및 복사</strong>를 클릭하면 새 비밀번호를 만들고 한 번의 클릭으로 클립보드에 복사합니다. <strong>생성</strong>과 <strong>복사</strong>를 따로 사용할 수도 있습니다. 버튼 아래 셀렉터로 언제든 언어를 변경할 수 있으며 &mdash; 선택은 기억됩니다. 페이지가 열리면 생성된 비밀번호는 이미 포커스되고 강조되어 있습니다 &mdash; <strong>Ctrl+C</strong>만 누르면 복사됩니다.",
+      howToUseText: "비밀번호 길이를 설정하세요(6&ndash;64자 &mdash; 상자에 입력하거나 슬라이더를 드래그; 선택은 다음 방문 시에도 기억됩니다). 그런 다음 <strong>생성 및 복사</strong>를 클릭하면 새 비밀번호를 만들고 한 번의 클릭으로 클립보드에 복사합니다. <strong>생성</strong>과 <strong>복사</strong>를 따로 사용할 수도 있습니다. 버튼 아래 셀렉터로 언제든 언어를 변경할 수 있으며 &mdash; 선택은 기억됩니다. 페이지가 열리면 생성된 비밀번호는 이미 포커스되고 강조되어 있습니다 &mdash; <strong>Ctrl+C</strong>만 누르면 복사됩니다. 언어가 아직 저장되지 않았다면, 사용 가능한 경우 브라우저 언어로 열립니다.",
       howItWorksText: "모든 작업은 브라우저 안에서 로컬로 이루어집니다 &mdash; 비밀번호는 서버로 전송되지도, 어디에도 저장되지도 않습니다. 각 비밀번호는 소문자, 대문자, 숫자, 특수문자를 각각 최소 한 글자씩 포함하도록 보장되며, 이후 문자가 섞입니다. 혼동하기 쉬운 문자(0/O, 1/l/I, 5/S, 6/b)는 의도적으로 제외되어, 비밀번호를 읽고 입력하기 쉽게 합니다.",
       tooltips: {
         output: "혼동하기 쉬운 문자(0/O, 1/l/I, 5/S)가 제외되어 읽고 입력하기 쉽습니다",
@@ -433,7 +433,7 @@ const LANGS = {
       copy: "Copier",
       howToUse: "Comment l'utiliser",
       howItWorks: "Comment ça marche",
-      howToUseText: "Définissez la longueur du mot de passe (de 6 à 64 caractères &mdash; saisissez-la dans le champ ou faites glisser le curseur ; votre choix est mémorisé pour votre prochaine visite), puis cliquez sur <strong>Générer et copier</strong> pour créer un nouveau mot de passe et le copier dans le presse-papiers en un seul clic. Vous pouvez aussi utiliser <strong>Générer</strong> et <strong>Copier</strong> séparément. Changez de langue à tout moment avec le sélecteur situé sous les boutons &mdash; votre choix est mémorisé. Au chargement de la page, le mot de passe généré est déjà focalisé et surligné &mdash; appuyez simplement sur <strong>Ctrl+C</strong> pour le copier.",
+      howToUseText: "Définissez la longueur du mot de passe (de 6 à 64 caractères &mdash; saisissez-la dans le champ ou faites glisser le curseur ; votre choix est mémorisé pour votre prochaine visite), puis cliquez sur <strong>Générer et copier</strong> pour créer un nouveau mot de passe et le copier dans le presse-papiers en un seul clic. Vous pouvez aussi utiliser <strong>Générer</strong> et <strong>Copier</strong> séparément. Changez de langue à tout moment avec le sélecteur situé sous les boutons &mdash; votre choix est mémorisé. Au chargement de la page, le mot de passe généré est déjà focalisé et surligné &mdash; appuyez simplement sur <strong>Ctrl+C</strong> pour le copier. Si aucune langue n'est encore enregistrée, la page s'ouvre dans la langue de votre navigateur lorsque celle-ci est disponible.",
       howItWorksText: "Tout s'exécute localement dans votre navigateur &mdash; aucun mot de passe n'est envoyé à un serveur ni stocké nulle part. Chaque mot de passe contient obligatoirement au moins une lettre minuscule, une lettre majuscule, un chiffre et un symbole, puis les caractères sont mélangés. Les caractères faciles à confondre (0/O, 1/l/I, 5/S, 6/b) sont exclus volontairement afin que les mots de passe restent faciles à lire et à saisir.",
       tooltips: {
         output: "Les caractères faciles à confondre (0/O, 1/l/I, 5/S) sont exclus, pour faciliter la lecture et la saisie",
@@ -456,7 +456,7 @@ const LANGS = {
       copy: "Kopieren",
       howToUse: "Anleitung",
       howItWorks: "So funktioniert es",
-      howToUseText: "Lege die Passwortlänge fest (6&ndash;64 Zeichen &mdash; im Feld eingeben oder den Regler ziehen; deine Wahl wird für deinen nächsten Besuch gemerkt), dann klicke auf <strong>Generieren &amp; kopieren</strong>, um ein neues Passwort zu erstellen und es mit einem Klick in die Zwischenablage zu kopieren. Du kannst auch <strong>Generieren</strong> und <strong>Kopieren</strong> getrennt voneinander nutzen. Die Sprache kannst du jederzeit über die Auswahl unter den Buttons wechseln &mdash; deine Wahl wird gemerkt. Beim Laden der Seite ist das generierte Passwort bereits fokussiert und markiert &mdash; drücke einfach <strong>Strg+C</strong>, um es zu kopieren.",
+      howToUseText: "Lege die Passwortlänge fest (6&ndash;64 Zeichen &mdash; im Feld eingeben oder den Regler ziehen; deine Wahl wird für deinen nächsten Besuch gemerkt), dann klicke auf <strong>Generieren &amp; kopieren</strong>, um ein neues Passwort zu erstellen und es mit einem Klick in die Zwischenablage zu kopieren. Du kannst auch <strong>Generieren</strong> und <strong>Kopieren</strong> getrennt voneinander nutzen. Die Sprache kannst du jederzeit über die Auswahl unter den Buttons wechseln &mdash; deine Wahl wird gemerkt. Beim Laden der Seite ist das generierte Passwort bereits fokussiert und markiert &mdash; drücke einfach <strong>Strg+C</strong>, um es zu kopieren. Falls noch keine Sprache gespeichert ist, öffnet sich die Seite in der Sprache deines Browsers, sofern diese verfügbar ist.",
       howItWorksText: "Alles läuft lokal in deinem Browser ab &mdash; kein Passwort wird an einen Server gesendet oder irgendwo gespeichert. Jedes Passwort enthält garantiert mindestens einen Kleinbuchstaben, einen Großbuchstaben, eine Ziffer und ein Symbol; danach werden die Zeichen gemischt. Verwechslbare Zeichen (0/O, 1/l/I, 5/S, 6/b) sind absichtlich ausgeschlossen, damit Passwörter leicht zu lesen und zu tippen bleiben.",
       tooltips: {
         output: "Verwechslbare Zeichen (0/O, 1/l/I, 5/S) sind ausgeschlossen, damit es leicht zu lesen und zu tippen ist",
@@ -499,7 +499,21 @@ function applyLang(code) {
 (function initLang() {
   const sel = document.getElementById("lang");
   const match = document.cookie.match(/pgLang=(en|es|zh|hi|ar|pt|ru|ja|ko|fr|de)/);
-  sel.value = match ? match[1] : "en";
+  let code = "en";
+  if (match) {
+    code = match[1];
+  } else {
+    // no saved choice yet: use the browser's preferred language when it's available
+    const available = [...sel.options].map((o) => o.value);
+    const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    for (const pref of prefs) {
+      const tag = pref.toLowerCase();
+      if (available.includes(tag)) { code = tag; break; }
+      const base = tag.split("-")[0];
+      if (available.includes(base)) { code = base; break; }
+    }
+  }
+  sel.value = code;
   applyLang(sel.value);
   sel.addEventListener("change", () => {
     document.cookie = "pgLang=" + sel.value + ";max-age=31536000;path=/MyPortfolio/PasswordGenerator/";
