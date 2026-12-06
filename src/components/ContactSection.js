@@ -1,4 +1,4 @@
-const VERSION = '12';
+const VERSION = '13';
 
 export function createContactSection() {
   const section = document.getElementById('contact');
